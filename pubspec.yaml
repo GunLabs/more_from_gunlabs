@@ -1,6 +1,6 @@
 name: more_from_gunlabs
 description: "Cross-app More from GunLabs catalog, launcher, and horizontal strip for GunLabs apps."
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 
 environment:
