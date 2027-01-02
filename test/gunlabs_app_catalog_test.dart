@@ -3,12 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:more_from_gunlabs/more_from_gunlabs.dart';
 
 void main() {
-  test('forHost excludes host and returns exactly the other three', () {
+  test('forHost excludes host and returns every other app', () {
     final gplayOthers = GunLabsAppCatalog.forHost(GunLabsAppId.gplay);
     expect(gplayOthers.map((e) => e.id), [
       GunLabsAppId.gfocus,
       GunLabsAppId.gbalance,
       GunLabsAppId.gmemor,
+      GunLabsAppId.gfeed,
     ]);
     expect(gplayOthers.any((e) => e.id == GunLabsAppId.gplay), isFalse);
   });
@@ -20,8 +21,9 @@ void main() {
       GunLabsAppId.gfocus,
       GunLabsAppId.gbalance,
       GunLabsAppId.gmemor,
+      GunLabsAppId.gfeed,
     });
-    expect(GunLabsAppCatalog.all.length, 4);
+    expect(GunLabsAppCatalog.all.length, 5);
   });
 
   test(
@@ -36,6 +38,7 @@ void main() {
       expect(byId[GunLabsAppId.gfocus]!.tagline, 'Efficient time management');
       expect(byId[GunLabsAppId.gbalance]!.tagline, 'Ledger & habits');
       expect(byId[GunLabsAppId.gmemor]!.tagline, 'Smart notes');
+      expect(byId[GunLabsAppId.gfeed]!.tagline, 'Local feed reader');
 
       expect(
         GunLabsAppCatalog.localizedTagline(byId[GunLabsAppId.gplay]!, zh),
@@ -52,6 +55,10 @@ void main() {
       expect(
         GunLabsAppCatalog.localizedTagline(byId[GunLabsAppId.gmemor]!, zh),
         '笔记与知识库',
+      );
+      expect(
+        GunLabsAppCatalog.localizedTagline(byId[GunLabsAppId.gfeed]!, zh),
+        '本机订阅阅读器',
       );
 
       for (final e in GunLabsAppCatalog.all) {

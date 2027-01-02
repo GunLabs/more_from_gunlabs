@@ -8,7 +8,7 @@ void main() {
     final readme = File('README.md').readAsStringSync();
     final license = File('LICENSE').readAsStringSync();
     expect(pubspec, contains('name: more_from_gunlabs'));
-    expect(pubspec, contains('version: 0.2.0'));
+    expect(pubspec, contains('version: 0.3.0'));
     expect(pubspec, contains('publish_to: none'));
     expect(license, contains('MIT License'));
     expect(license, contains('Copyright (c) 2026 GunLabs'));

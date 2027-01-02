@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-enum GunLabsAppId { gplay, gfocus, gbalance, gmemor }
+enum GunLabsAppId { gplay, gfocus, gbalance, gmemor, gfeed }
 
 @immutable
 class GunLabsAppCatalogEntry {

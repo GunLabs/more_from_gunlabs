@@ -19,7 +19,7 @@ dependencies:
   more_from_gunlabs:
     git:
       url: https://github.com/GunLabs/more_from_gunlabs.git
-      ref: v0.1.0
+      ref: v0.3.0
 ```
 
 Host apps must declare `LSApplicationQueriesSchemes` in `Info.plist` for sibling apps they want to open.

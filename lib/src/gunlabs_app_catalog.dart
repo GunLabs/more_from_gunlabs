@@ -48,6 +48,16 @@ class GunLabsAppCatalog {
       storeUrl:
           'https://apps.apple.com/us/app/gmemor-private-notes-writer/id6757518386',
     ),
+    GunLabsAppCatalogEntry(
+      id: GunLabsAppId.gfeed,
+      bundleId: 'cn.gunlabs.gfeed',
+      name: 'GFeed',
+      tagline: 'Local feed reader',
+      iconAsset: 'packages/more_from_gunlabs/assets/icons/gfeed.png',
+      openUrl: 'gfeed://',
+      storeId: '6845568121',
+      storeUrl: 'https://apps.apple.com/us/app/gfeed/id6845568121',
+    ),
   ];
 
   static List<GunLabsAppCatalogEntry> forHost(GunLabsAppId host) =>
@@ -61,6 +71,7 @@ class GunLabsAppCatalog {
       GunLabsAppId.gfocus => '高效时间管理',
       GunLabsAppId.gbalance => '个人记账助手',
       GunLabsAppId.gmemor => '笔记与知识库',
+      GunLabsAppId.gfeed => '本机订阅阅读器',
     };
   }
 }

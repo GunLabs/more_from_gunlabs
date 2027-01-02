@@ -13,7 +13,7 @@ void main() {
     cardRadius: 12,
   );
 
-  testWidgets('shows title + exactly 3 sibling cards for GPlay host', (
+  testWidgets('shows title + every sibling card for GPlay host', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -37,6 +37,7 @@ void main() {
     expect(find.text('GFocus'), findsOneWidget);
     expect(find.text('GBalance'), findsOneWidget);
     expect(find.text('GMemor'), findsOneWidget);
+    expect(find.text('GFeed'), findsOneWidget);
     expect(find.text('GPlay'), findsNothing);
     expect(find.byType(SingleChildScrollView), findsWidgets);
     expect(find.byType(ListView), findsNothing);
@@ -78,7 +79,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('在 App Store 查看'), findsNWidgets(3));
+    expect(find.text('在 App Store 查看'), findsNWidgets(4));
     expect(find.text('打开'), findsNothing);
   });
 
@@ -363,9 +364,17 @@ void main() {
   });
 
   testWidgets('narrow cards that fit do not scroll', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(560, 800));
+    await tester.binding.setSurfaceSize(const Size(600, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await _pumpStrip(tester, style: style);
+    const fourNarrow = MoreFromGunLabsStyle(
+      cardBackground: Color(0xFF222222),
+      titleColor: Color(0xFFFFFFFF),
+      taglineColor: Color(0xFFAAAAAA),
+      ctaColor: Color(0xFF6EA8FE),
+      cardRadius: 12,
+      cardWidthNarrow: 140,
+    );
+    await _pumpStrip(tester, style: fourNarrow);
     final scroller = tester.widget<SingleChildScrollView>(
       find
           .descendant(
@@ -377,7 +386,7 @@ void main() {
     expect(scroller.physics, isA<NeverScrollableScrollPhysics>());
     expect(
       tester.getSize(find.byType(MoreFromGunLabsCard).first).width,
-      closeTo(160, 0.5),
+      closeTo(140, 0.5),
     );
   });
 
